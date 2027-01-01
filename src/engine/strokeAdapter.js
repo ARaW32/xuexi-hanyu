@@ -1,15 +1,14 @@
 /**
  * Stroke Engine Adapter (HanziGuide / HanziWriter)
  * - Lazy-loads local HanziWriter script from hanziguide/assets/cdn/hanzi-writer/hanzi-writer.min.js
- * - Uses explicit local charDataLoader (no silent external CDN fetch assumptions)
+ * - Uses explicit charDataLoader with cache & graceful offline/missing-data fallback
  * - Cleans up / destroys previous writer instance on character switch
  */
 
 const HANZI_WRITER_SRC = 'hanziguide/assets/cdn/hanzi-writer/hanzi-writer.min.js';
-const LOCAL_STROKES_URL = 'hanziguide/assets/hzw_strokes.json';
+const HANZI_DATA_CDN = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0';
 
 let hwLoadPromise = null;
-let localStrokeMapPromise = null;
 
 function loadHanziWriterScript() {
   if (window.HanziWriter) return Promise.resolve(window.HanziWriter);
@@ -24,19 +23,18 @@ function loadHanziWriterScript() {
   return hwLoadPromise;
 }
 
-async function getLocalStrokeData(char) {
-  if (!localStrokeMapPromise) {
-    localStrokeMapPromise = fetch(LOCAL_STROKES_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
+async function fetchCharData(char) {
+  try {
+    const res = await fetch(`${HANZI_DATA_CDN}/${encodeURIComponent(char)}.json`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || !Array.isArray(data.strokes) || !Array.isArray(data.medians)) {
+      return null;
+    }
+    return data;
+  } catch (_) {
+    return null;
   }
-  const data = await localStrokeMapPromise;
-  if (!data) return null;
-  if (Array.isArray(data)) {
-    const strokes = data.filter((d) => d.char === char);
-    return strokes.length ? { strokes } : null;
-  }
-  return data[char] || null;
 }
 
 export class StrokeEngineAdapter {
@@ -50,7 +48,7 @@ export class StrokeEngineAdapter {
     if (this.writer) {
       try {
         if (typeof this.writer.cancelQuiz === 'function') this.writer.cancelQuiz();
-      } catch (_) {}
+      } catch (_) { }
       this.writer = null;
     }
     this.currentChar = null;
@@ -65,7 +63,7 @@ export class StrokeEngineAdapter {
       const HanziWriter = await loadHanziWriterScript();
       const charData = this.cache.has(char)
         ? this.cache.get(char)
-        : await getLocalStrokeData(char);
+        : await fetchCharData(char);
 
       if (!charData) {
         return { ok: false, reason: 'missing_stroke_data', char };
@@ -77,13 +75,17 @@ export class StrokeEngineAdapter {
         width: options.width || 180,
         height: options.height || 180,
         padding: 8,
-        strokeAnimationSpeed: options.speed || 1,
-        delayBetweenStrokes: 180,
+        showOutline: true,
+        showCharacter: true,
+        showHintAfterMisses: 1,
+        highlightOnComplete: true,
+        drawingWidth: 16,
+        strokeAnimationSpeed: options.speed || 0.6,
+        delayBetweenStrokes: 600,
         charDataLoader: (_c, onComplete) => onComplete(charData),
       });
 
-      const strokeCount = Array.isArray(charData.strokes) ? charData.strokes.length : 0;
-      return { ok: true, char, strokeCount };
+      return { ok: true, char, strokeCount: charData.strokes.length };
     } catch (err) {
       return { ok: false, reason: err.message || 'init_error', char };
     }
@@ -91,7 +93,7 @@ export class StrokeEngineAdapter {
 
   animate(speed = 1) {
     if (!this.writer) return;
-    if (typeof this.writer.updateColor === 'function') {
+    if (this.writer._options) {
       this.writer._options.strokeAnimationSpeed = speed;
     }
     this.writer.animateCharacter();
