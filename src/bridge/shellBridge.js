@@ -131,8 +131,71 @@ function attachWritingGuideObserver(api) {
   const observer = new MutationObserver(() => {
     const wrEl = document.querySelector('.wr');
     if (wrEl) mountGuideInto(wrEl);
+
+    const wpadEl = document.querySelector('.wpad');
+    if (wpadEl && wpadEl.querySelector('.tw .ghost')) {
+      mountLessonStrokeInto(wpadEl, api);
+    }
   });
   observer.observe(document.body, { childList: true, subtree: true });
+}
+
+async function mountLessonStrokeInto(wpadEl, api) {
+  if (wpadEl.querySelector('#hw-lesson-panel')) return;
+  const ghostEl = wpadEl.querySelector('.tw .ghost');
+  const char = ghostEl ? ghostEl.textContent.trim() : '';
+  if (!char) return;
+
+  const panel = document.createElement('div');
+  panel.id = 'hw-lesson-panel';
+  panel.style.cssText = 'text-align:center;margin-bottom:8px;';
+  panel.innerHTML = `
+    <div id="hw-lesson-box" style="width:220px;height:220px;margin:0 auto;border:1px dashed var(--line,#DCE3DE);border-radius:12px;background:var(--surface,#fff);display:flex;align-items:center;justify-content:center;"></div>
+    <div id="hw-lesson-status" class="small muted" style="margin-top:6px;">Memuat data goresan...</div>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+      <button type="button" class="btn sm ghost" id="hw-l-anim">▶ Putar Urutan</button>
+      <button type="button" class="btn sm" id="hw-l-quiz">✎ Latihan 1-per-1</button>
+    </div>
+  `;
+
+  const twEl = wpadEl.querySelector('.tw');
+  if (twEl) {
+    twEl.style.display = 'none';
+    twEl.parentNode.insertBefore(panel, twEl.nextSibling);
+  }
+  const brushEl = wpadEl.querySelector('.brush');
+  if (brushEl) brushEl.style.display = 'none';
+
+  const box = panel.querySelector('#hw-lesson-box');
+  const statusEl = panel.querySelector('#hw-lesson-status');
+  const res = await api.mountStroke(box, char, { charIndex: 0, width: 220, height: 220 });
+
+  if (!res.ok) {
+    // Fallback to original canvas if stroke data is unavailable
+    panel.remove();
+    if (twEl) twEl.style.display = '';
+    if (brushEl) brushEl.style.display = '';
+    return;
+  }
+
+  statusEl.textContent = `${res.char} · ${res.strokeCount} goresan. Klik ▶ atau ✎.`;
+
+  panel.querySelector('#hw-l-anim').onclick = () => api.animateStroke(0.6);
+  panel.querySelector('#hw-l-quiz').onclick = () => {
+    statusEl.textContent = 'Tulis goresan ke-1 sesuai urutan...';
+    api.quizStroke({
+      onCorrectStroke: (data) => {
+        statusEl.textContent = `✓ Goresan ${data.strokeNum + 1} benar! Lanjut goresan ke-${data.strokeNum + 2}.`;
+      },
+      onMistake: (data) => {
+        statusEl.textContent = `✗ Salah urutan/arah (salah ${data.mistakesOnStroke}x). Coba lagi.`;
+      },
+      onComplete: (summary) => {
+        api.recordStroke(summary.character, summary.totalMistakes);
+        statusEl.textContent = `✓ Selesai! ${summary.character} (${summary.totalMistakes} salah).`;
+      },
+    });
+  };
 }
 
 if (document.readyState === 'loading') {
