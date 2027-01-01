@@ -1,0 +1,64 @@
+# Jekyll
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Ruby
+.bundle/
+vendor/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Local planning and operational notes
+/docs/open-ideas-todo.md
+/docs/advertising.md
+/membership-plan.md
+/hanzi_guide_seo_growth_plan.md
+/hanzi_guide_geo_prediction.md
+/hanzi_guide_geo_quiz_question_bank.md
+/chinese_idioms_mandarin_cantonese.md
+
+# Build artifacts
+*.gem
+Gemfile.lock
+
+# Generated reference pages
+character/
+radical/
+hsk-1-characters.md
+
+# CC-CEDICT download
+assets/cedict_ts.u8
+assets/cedict_ts.u8.gz
+
+# CC-Canto download
+assets/cccanto.u8
+assets/cccanto.zip
+
+# Unihan + decomposition output
+assets/unihan.zip
+assets/unihan/
+assets/kids.json
+assets/radicals.json
+assets/radical-bases.json
+assets/cjk-decomp.txt
+
+# Hanazono fonts download
+assets/fonts/
+!assets/fonts/
+assets/fonts/*
+!assets/fonts/NotoSansSC-Regular.ttf
+!assets/fonts/OFL.txt
+!assets/fonts/NOTICE.txt

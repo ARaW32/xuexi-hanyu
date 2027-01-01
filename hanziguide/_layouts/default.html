@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% include head.html %}
+{% assign t = site.data.translations.en %}
+
+<body>
+
+  <div class="navbar-wrapper">
+    <div class="container">
+      <nav class="navbar navbar-inverse navbar-static-top">
+        <div class="container">
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar"
+              aria-expanded="false" aria-controls="navbar">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+            <div class="mobile-language-switch" aria-label="Choose language">
+              <a class="is-current" href="/" aria-current="page">EN</a>
+              <a href="/cn/">简</a>
+              <a href="/tw/">繁</a>
+            </div>
+            <a class="navbar-brand" href="/">Hanzi Guide</a>
+          </div>
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="nav navbar-nav navbar-right">
+              <li{% if page.url == '/' or page.url == '/index.html' %} class="active"{% endif %}>
+                <a href="/">{{ t.nav.practice }}</a>
+              </li>
+
+              <li{% if page.url contains '/hsk-1-characters' or page.url contains '/character/' or page.url contains '/radical/' %} class="active"{% endif %}>
+                <a href="/hsk-1-characters/">HSK 1</a>
+              </li>
+
+              <li{% if page.url contains '/geo-quiz' %} class="active"{% endif %}>
+                <a href="/geo-quiz/">{{ t.nav.geo_quiz }}</a>
+              </li>
+
+              <li{% if page.url == '/tone-quiz/' %} class="active"{% endif %}>
+                <a href="/tone-quiz/" hreflang="en"{% if page.url == '/tone-quiz/' %} aria-current="page"{% endif %}>{{ t.nav.tone_quiz }}</a>
+              </li>
+
+              <li{% if page.url contains '/idioms' %} class="active"{% endif %}>
+                <a href="/idioms/">{{ t.nav.idioms }}</a>
+              </li>
+
+              <li class="dropdown{% if page.url contains '/howto' or page.url == '/tutor/' %} active{% endif %}">
+                <a href="/howto/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                  {{ t.nav.howto }} <span class="caret"></span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a href="/howto/stroke-order/">{{ t.nav.stroke_order }}</a></li>
+                  <li><a href="/howto/radicals/">{{ t.nav.radicals }}</a></li>
+                  <li><a href="/howto/pinyin-jyutping-tones/">{{ t.nav.pronunciation }}</a></li>
+                  <li><a href="/worksheets/">Printable worksheets</a></li>
+                  <li><a href="/tutor/">{{ t.nav.tutor }}</a></li>
+                </ul>
+              </li>
+
+              <li class="language-switch-item">
+                <a class="language-option is-current" href="/" aria-current="page">EN</a>
+                <a class="language-option" href="/cn/">简</a>
+                <a class="language-option" href="/tw/">繁</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  {{ content }}
+
+  {% include footer.html %}
+
+</body>
+
+</html>

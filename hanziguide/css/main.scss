@@ -1,0 +1,2668 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+@font-face {
+  font-family: "HanaMinA";
+  src: url("../assets/fonts/HanaMinA.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HanaMinB";
+  src: url("../assets/fonts/HanaMinB.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HanaMinExtA";
+  src: url("../assets/fonts/HanaMinAX.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HanaMinExtB";
+  src: url("../assets/fonts/HanaMinBX.otf") format("opentype");
+  font-display: swap;
+}
+
+// Our variables
+$base-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "PingFang TC", "PingFang HK", "Heiti SC", "Heiti TC", "Noto Sans", Helvetica, Arial, sans-serif;
+$base-font-size:   16px;
+$small-font-size:  $base-font-size * 0.875;
+$base-line-height: 1.5;
+
+$spacing-unit:     30px;
+
+$text-color:       #1C1208;
+$background-color: #F2E8D0;
+$navigation-color: #8B1A1A;
+$card-color:       #FAF3E3;
+$surface-color:    #EBE0C6;
+$muted-text-color: #6B5B45;
+$border-color:     #C4A882;
+$grid-line-color:  #D4C5A8;
+$footer-color:     #1C1208;
+$footer-accent:    #B8A07A;
+$brand-color:      #8B1A1A;
+$ui-radius:        4px;
+
+$grey-color:       #828282;
+$grey-color-light: lighten($grey-color, 40%);
+$grey-color-dark:  darken($grey-color, 25%);
+
+$on-palm:          600px;
+$on-laptop:        800px;
+
+%vertical-rhythm {
+    margin-bottom: $spacing-unit / 2;
+}
+
+
+
+// Using media queries with like this:
+// @include media-query($palm) {
+//     .wrapper {
+//         padding-right: $spacing-unit / 2;
+//         padding-left: $spacing-unit / 2;
+//     }
+// }
+@mixin media-query($device) {
+    @media screen and (max-width: $device) {
+        @content;
+    }
+}
+
+// Slider styling for speed control
+#speed-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: $grey-color-light;
+    outline: none;
+}
+
+#speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $brand-color;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+#speed-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: $grey-color-light;
+}
+
+#speed-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $brand-color;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+#speed-slider::-ms-track {
+    height: 6px;
+    border-color: transparent;
+    color: transparent;
+    background: transparent;
+}
+
+#speed-slider::-ms-fill-lower,
+#speed-slider::-ms-fill-upper {
+    background: $grey-color-light;
+    border-radius: 3px;
+}
+
+#speed-slider::-ms-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $brand-color;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+
+
+// Import partials from `sass_dir` (defaults to `_sass`)
+@import
+        "base",
+        "layout",
+        "syntax-highlighting",
+        "index",
+    "demo",
+        "license",
+        "ads",
+        "pronunciation-guide",
+        "tone-quiz",
+        "tutor"
+;
+
+body {
+  font-family: $base-font-family;
+  background-color: $background-color;
+}
+
+.components-line {
+  font-family: $base-font-family;
+}
+
+.components-line .components-label {
+  font-family: $base-font-family;
+}
+
+.components-line.components-heavy-font {
+  font-family: "HanaMinExtA", "HanaMinExtB", "HanaMinA", "HanaMinB", $base-font-family;
+}
+
+// Load the existing broad-coverage font only for rare component glyphs.
+.component-glyph.component-glyph--supplementary {
+  font-family: "HanaMinB", "HanaMinExtB", $base-font-family;
+}
+
+.radical-line {
+  font-family: $base-font-family;
+}
+
+.char-unavailable {
+  color: $grey-color;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.reference-list-page,
+.character-reference {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+.reference-breadcrumb {
+  color: $grey-color;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.reference-section {
+  margin-top: 32px;
+}
+
+.reference-table th,
+.reference-table td {
+  vertical-align: middle !important;
+}
+
+.reference-table th[scope="row"] {
+  width: 180px;
+}
+
+.character-link {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.character-stroke-widget {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.character-stroke-target {
+  height: 220px;
+  width: 220px;
+}
+
+.character-tool-link {
+  align-items: center;
+  border: 1px solid darken($grey-color-light, 10%);
+  border-radius: 6px;
+  color: $text-color;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
+  line-height: 1.2;
+  padding: 9px 14px;
+  text-decoration: none;
+}
+
+.idioms-page {
+  color: $text-color;
+}
+
+.idioms-header {
+  background: #f6f8f8;
+  border-bottom: 1px solid #e1e6e6;
+  padding: 36px 0 30px;
+}
+
+.idioms-kicker {
+  color: #637070;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.idioms-header h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.idioms-lede {
+  color: #566161;
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 760px;
+}
+
+.idioms-daily {
+  background: #fff;
+  border-bottom: 1px solid #e1e6e6;
+  padding: 22px 0;
+}
+
+.idioms-daily-card {
+  align-items: stretch;
+  background: #f9fbfb;
+  border: 1px solid #dbe4e4;
+  border-radius: 8px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+  padding: 18px;
+}
+
+.idioms-daily-copy h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.idioms-daily-status {
+  color: #5d6868;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.idioms-daily-content {
+  min-width: 0;
+}
+
+.idioms-daily-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.idioms-daily-hanzi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.idioms-daily-hanzi-row {
+  align-items: baseline;
+  color: $text-color;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 82px minmax(0, 1fr);
+  text-decoration: none;
+}
+
+.idioms-daily-hanzi {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  word-break: keep-all;
+}
+
+.idioms-daily-hanzi-row:hover,
+.idioms-daily-hanzi-row:focus {
+  color: $brand-color;
+  text-decoration: none;
+}
+
+.idioms-daily-definitions {
+  margin-bottom: 12px;
+}
+
+.idioms-daily-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.idioms-daily-actions .idiom-practice-link {
+  background: #2f6b61;
+  border: 1px solid #2f6b61;
+  border-radius: 6px;
+  color: #fff;
+  line-height: 1.25;
+  margin-top: 0;
+  min-height: 36px;
+  padding: 8px 12px;
+}
+
+.idioms-daily-actions .idiom-practice-link:hover,
+.idioms-daily-actions .idiom-practice-link:focus {
+  background: #255a51;
+  border-color: #255a51;
+  color: #fff;
+  outline: none;
+}
+
+.idioms-daily-more {
+  background: #fff;
+  border: 1px solid #b9cfca;
+  border-radius: 6px;
+  color: #2f6b61;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  min-height: 36px;
+  padding: 8px 12px;
+}
+
+.idioms-daily-more:hover,
+.idioms-daily-more:focus {
+  background: #edf5f3;
+  border-color: #8bb6ae;
+  color: #24584f;
+  outline: none;
+}
+
+.idioms-workspace {
+  padding: 24px 0 48px;
+}
+
+.idioms-toolbar {
+  align-items: end;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(220px, 1fr) minmax(150px, 190px) minmax(190px, 260px);
+  margin-bottom: 16px;
+}
+
+.idioms-toolbar label {
+  color: #4f5a5a;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+  margin: 0;
+}
+
+.idioms-toolbar input,
+.idioms-toolbar select {
+  background: #fff;
+  border: 1px solid #cfd8d8;
+  border-radius: 6px;
+  color: $text-color;
+  font-size: 15px;
+  font-weight: 400;
+  height: 42px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.idioms-status {
+  color: #647070;
+  font-size: 14px;
+  margin: 8px 0 18px;
+}
+
+.idioms-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.idiom-card {
+  background: #fff;
+  border: 1px solid #dde4e4;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 246px;
+  padding: 16px;
+}
+
+.idiom-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.idioms-entry-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.idioms-language-label {
+  background: #edf5f3;
+  border: 1px solid #cfe0dc;
+  border-radius: 999px;
+  color: #31524b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+
+.idioms-category {
+  color: #667272;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.idioms-category::before {
+  color: #a2adad;
+  content: "·";
+  margin-right: 6px;
+}
+
+.idioms-badge {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+
+.idioms-badge-muted {
+  background: #f5f1e8;
+  border-color: #e2d6bd;
+  color: #705b2f;
+}
+
+.idiom-hanzi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.idiom-hanzi-row {
+  align-items: baseline;
+  color: $text-color;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 82px minmax(0, 1fr);
+  text-decoration: none;
+}
+
+.idiom-script-label {
+  color: #667272;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.idiom-hanzi-text {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.idiom-hanzi-row:hover,
+.idiom-practice-link:hover {
+  color: $brand-color;
+  text-decoration: none;
+}
+
+.idiom-definition-list {
+  border-top: 1px solid #edf1f1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 2px 0 14px;
+  padding-top: 12px;
+}
+
+.idiom-definition-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 74px minmax(0, 1fr);
+}
+
+.idiom-definition-label {
+  color: #667272;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.idiom-definition-text {
+  color: #202828;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.idiom-practice-link {
+  align-items: center;
+  color: #2f6b61;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.idioms-empty {
+  color: #647070;
+  grid-column: 1 / -1;
+}
+
+.idioms-seo {
+  background: #f7f8f6;
+  border-top: 1px solid #e1e6e6;
+  padding: 36px 0 52px;
+}
+
+.idioms-seo-layout {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+}
+
+.idioms-explainer h2,
+.idioms-missing h2,
+.idioms-category-promos h2 {
+  color: $text-color;
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.idioms-explainer p,
+.idioms-missing p {
+  color: #4f5a5a;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.idioms-missing {
+  background: #fff;
+  border: 1px solid #dde4e4;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.idioms-missing form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.idioms-missing label {
+  color: #4f5a5a;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+  margin: 0;
+}
+
+.idioms-missing input {
+  border: 1px solid #cfd8d8;
+  border-radius: 6px;
+  color: $text-color;
+  font-size: 15px;
+  font-weight: 400;
+  height: 40px;
+  padding: 8px 10px;
+}
+
+.idioms-missing button,
+.idioms-category-promo-grid button {
+  border: 1px solid #cfd8d8;
+  border-radius: 6px;
+  color: $text-color;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.idioms-missing button {
+  background: #2f6b61;
+  border-color: #2f6b61;
+  color: #fff;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.idioms-missing-status {
+  color: #4f5a5a;
+  font-size: 13px !important;
+  margin: 10px 0 0 !important;
+  min-height: 20px;
+}
+
+.idioms-category-promos {
+  margin-top: 28px;
+}
+
+.idioms-category-promo-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.idioms-category-promo-grid button {
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.idioms-category-promo-grid button:hover,
+.idioms-category-promo-grid button:focus {
+  border-color: #8bb6ae;
+  color: #2f6b61;
+  outline: none;
+}
+
+@media (max-width: 991px) {
+  .idioms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .idioms-seo-layout,
+  .idioms-category-promo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .idioms-header {
+    padding: 28px 0 24px;
+  }
+
+  .idioms-header h1 {
+    font-size: 30px;
+  }
+
+  .idioms-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .idioms-daily-card {
+    grid-template-columns: 1fr;
+  }
+
+  .idioms-daily-hanzi {
+    font-size: 30px;
+  }
+
+  .idioms-daily-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .idioms-daily-actions .idiom-practice-link,
+  .idioms-daily-more {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .idioms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .idioms-seo-layout,
+  .idioms-category-promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.character-tool-link:hover,
+.character-tool-link:focus {
+  background: $grey-color-light;
+  color: $text-color;
+  text-decoration: none;
+}
+
+.radical-link {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.home-geo-quiz-callout,
+.home-daily-idiom-callout {
+  align-items: center;
+  background: #f4f7f8;
+  border: 1px solid #d9e1e5;
+  border-radius: 8px;
+  color: #3c464b;
+  display: flex;
+  gap: 12px;
+  line-height: 1.35;
+  margin: 20px auto 0;
+  max-width: 760px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.home-geo-quiz-callout i,
+.home-daily-idiom-callout i {
+  color: #b6485f;
+  font-size: 24px;
+}
+
+.home-daily-idiom-callout i {
+  color: #2f7f73;
+}
+
+.home-geo-quiz-callout div,
+.home-daily-idiom-callout > div:not(.home-callout-actions) {
+  flex: 1 1 auto;
+}
+
+.home-callout-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.home-geo-quiz-callout strong,
+.home-geo-quiz-callout span,
+.home-daily-idiom-callout strong,
+.home-daily-idiom-callout span {
+  display: block;
+}
+
+.home-geo-quiz-callout strong,
+.home-daily-idiom-callout strong {
+  color: #202124;
+  font-size: 15px;
+}
+
+.home-geo-quiz-callout span,
+.home-daily-idiom-callout span {
+  color: #59666d;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.home-geo-quiz-callout a,
+.home-daily-idiom-callout a {
+  background: #2f7f73;
+  border: 1px solid #2f7f73;
+  border-radius: 6px;
+  color: #fff;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.home-daily-idiom-callout .home-callout-secondary {
+  background: #fff;
+  border-color: #b9cfca;
+  color: #2f6b61;
+}
+
+.home-geo-quiz-callout a:hover,
+.home-geo-quiz-callout a:focus,
+.home-daily-idiom-callout .home-callout-primary:hover,
+.home-daily-idiom-callout .home-callout-primary:focus {
+  background: #256a60;
+  border-color: #256a60;
+  color: #fff;
+  text-decoration: none;
+}
+
+.home-daily-idiom-callout .home-callout-secondary:hover,
+.home-daily-idiom-callout .home-callout-secondary:focus {
+  background: #edf5f3;
+  border-color: #8bb6ae;
+  color: #24584f;
+  text-decoration: none;
+}
+
+.geo-quiz-page {
+  color: #202124;
+}
+
+.geo-quiz-intro {
+  background: #f4f7f8;
+  border-bottom: 1px solid #dfe7ea;
+  margin-top: -20px;
+  padding: 42px 0 34px;
+}
+
+.geo-quiz-kicker {
+  color: #b6482a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.geo-quiz-intro h1 {
+  color: #111;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+
+.geo-quiz-lede {
+  color: #465057;
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 780px;
+}
+
+.geo-quiz-privacy {
+  background: #fff;
+  border: 1px solid #d9e0e3;
+  border-radius: 6px;
+  color: #3f4b52;
+  display: inline-block;
+  font-size: 14px;
+  margin-top: 12px;
+  padding: 10px 14px;
+}
+
+.geo-quiz-research-note {
+  color: #59666d;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 14px 0 0;
+  max-width: 820px;
+}
+
+.geo-quiz-workspace {
+  padding: 34px 0 20px;
+}
+
+.geo-quiz-shell {
+  max-width: 880px;
+}
+
+.geo-quiz-panel,
+.geo-quiz-results {
+  background: #fff;
+  border: 1px solid #dfe4e7;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(32, 33, 36, 0.06);
+}
+
+.geo-quiz-panel {
+  min-height: 500px;
+  padding: 24px;
+}
+
+.geo-quiz-mode {
+  align-items: center;
+  border-bottom: 1px solid #edf1f3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: space-between;
+  margin: -4px 0 22px;
+  padding-bottom: 18px;
+}
+
+.geo-quiz-mode span {
+  color: #66727a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.geo-quiz-mode-options {
+  background: #f4f7f8;
+  border: 1px solid #d9e1e5;
+  border-radius: 8px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+
+.geo-quiz-mode-options button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #3c464b;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 34px;
+  padding: 7px 10px;
+}
+
+.geo-quiz-mode-options button:hover,
+.geo-quiz-mode-options button:focus {
+  background: #fff;
+  outline: none;
+}
+
+.geo-quiz-mode-options button.is-selected {
+  background: #2f7f73;
+  color: #fff;
+}
+
+.geo-quiz-results-detail h3,
+.geo-quiz-feedback h3 {
+  color: #202124;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+
+.geo-quiz-progress {
+  margin-bottom: 28px;
+}
+
+.geo-quiz-progress span {
+  color: #66727a;
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.geo-quiz-progress-track {
+  background: #e8eef1;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.geo-quiz-progress-bar {
+  background: #2f7f73;
+  border-radius: inherit;
+  height: 100%;
+  transition: width 180ms ease;
+  width: 0;
+}
+
+.geo-quiz-prompt-type {
+  color: #b6482a;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.geo-quiz-question h2 {
+  color: #111;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.24;
+  margin: 0;
+}
+
+.geo-quiz-question-note {
+  color: #66727a;
+  font-size: 15px;
+  min-height: 23px;
+  margin: 10px 0 18px;
+}
+
+.geo-quiz-visual {
+  color: #4f5b62;
+  margin: 0 0 12px;
+}
+
+.geo-quiz-visual[data-tone="people"] {
+  color: #5f6b73;
+}
+
+.geo-quiz-visual[data-tone="food"] {
+  color: #8b5a2b;
+}
+
+.geo-quiz-visual[data-tone="home"] {
+  color: #59666d;
+}
+
+.geo-quiz-visual[data-tone="sun"] {
+  color: #d89216;
+}
+
+.geo-quiz-visual[data-tone="rain"] {
+  color: #3d78a8;
+}
+
+.geo-quiz-visual[data-tone="hot"] {
+  color: #c64a2f;
+}
+
+.geo-quiz-visual[data-tone="cold"] {
+  color: #3f83b7;
+}
+
+.geo-quiz-visual[data-tone="location"] {
+  color: #b6485f;
+}
+
+.geo-quiz-visual[hidden] {
+  display: none;
+}
+
+.geo-quiz-visual i {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.geo-quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.geo-quiz-option {
+  background: #f8fafb;
+  border: 1px solid #d9e1e5;
+  border-radius: 6px;
+  color: #202124;
+  font-size: 18px;
+  line-height: 1.35;
+  min-height: 54px;
+  padding: 13px 15px;
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  width: 100%;
+}
+
+.geo-quiz-option:hover,
+.geo-quiz-option:focus {
+  background: #fff;
+  border-color: #2f7f73;
+  box-shadow: 0 0 0 3px rgba(47, 127, 115, 0.14);
+  outline: none;
+}
+
+.geo-quiz-option.is-selected {
+  background: #e7f3f0;
+  border-color: #2f7f73;
+  box-shadow: inset 4px 0 0 #2f7f73;
+}
+
+.geo-quiz-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.geo-quiz-button {
+  background: #2f7f73;
+  border: 1px solid #2f7f73;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  min-height: 42px;
+  min-width: 112px;
+  padding: 9px 16px;
+}
+
+.geo-quiz-button:hover,
+.geo-quiz-button:focus {
+  background: #256a60;
+  border-color: #256a60;
+  color: #fff;
+  outline: none;
+}
+
+.geo-quiz-button:disabled {
+  background: #bcc8cc;
+  border-color: #bcc8cc;
+  cursor: not-allowed;
+}
+
+.geo-quiz-button-secondary {
+  background: #fff;
+  border-color: #cbd5d9;
+  color: #263238;
+}
+
+.geo-quiz-button-secondary:hover,
+.geo-quiz-button-secondary:focus {
+  background: #f3f6f7;
+  border-color: #9aa9af;
+  color: #263238;
+}
+
+.geo-quiz-muted {
+  color: #66727a;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.geo-quiz-results {
+  padding: 0;
+}
+
+.geo-quiz-result-summary {
+  background: #f8fafb;
+  border-bottom: 1px solid #dfe4e7;
+  border-radius: 8px 8px 0 0;
+  padding: 24px;
+}
+
+.geo-quiz-result-summary h2 {
+  color: #111;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.geo-quiz-result-summary p {
+  color: #465057;
+  font-size: 16px;
+  line-height: 1.55;
+  margin-bottom: 12px;
+  max-width: 850px;
+}
+
+.geo-quiz-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.geo-quiz-result-meta span {
+  background: #fff;
+  border: 1px solid #d8e0e3;
+  border-radius: 999px;
+  color: #263238;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 11px;
+}
+
+.geo-quiz-map-layout {
+  padding: 24px;
+}
+
+.geo-quiz-map-wrap {
+  min-width: 0;
+}
+
+.geo-quiz-map {
+  background: #e8eef1;
+  border: 1px solid #d4dde1;
+  border-radius: 8px;
+  height: 520px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.geo-quiz-heat-layer {
+  pointer-events: none;
+}
+
+.geo-quiz-map-note {
+  color: #66727a;
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 8px;
+}
+
+.geo-quiz-map-fallback {
+  align-items: center;
+  color: #465057;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  line-height: 1.45;
+  padding: 24px;
+  text-align: center;
+}
+
+.geo-quiz-results-detail {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  padding: 0 24px 24px;
+}
+
+.geo-quiz-detail-block {
+  min-width: 0;
+}
+
+.geo-quiz-detail-block-wide {
+  grid-column: 1 / -1;
+}
+
+.geo-quiz-ranked-list,
+.geo-quiz-local-list,
+.geo-quiz-clue-list {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
+.geo-quiz-ranked-list li,
+.geo-quiz-local-list li {
+  color: #3c464b;
+  margin-bottom: 9px;
+  padding-left: 4px;
+}
+
+.geo-quiz-ranked-list li span,
+.geo-quiz-local-list li span {
+  display: block;
+  font-weight: 700;
+}
+
+.geo-quiz-ranked-list li strong,
+.geo-quiz-local-list li strong {
+  color: #b6482a;
+  display: block;
+  font-size: 13px;
+}
+
+.geo-quiz-ranked-list li em,
+.geo-quiz-local-list li em {
+  color: #66727a;
+  display: block;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.geo-quiz-local-muted {
+  color: #66727a !important;
+  font-size: 13px;
+  line-height: 1.45;
+  list-style: none;
+  margin-left: -22px;
+}
+
+.geo-quiz-map-insight {
+  background: #f8fafb;
+  border: 1px solid #dfe4e7;
+  border-radius: 8px;
+  color: #3c464b;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 0;
+  padding: 13px 14px;
+}
+
+.geo-quiz-map-insight p {
+  margin: 0 0 8px;
+}
+
+.geo-quiz-map-insight p:last-child {
+  margin-bottom: 0;
+}
+
+.geo-quiz-local-report {
+  background: #f8fafb;
+  border: 1px solid #dfe4e7;
+  border-radius: 8px;
+  color: #3c464b;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 13px 14px;
+}
+
+.geo-quiz-local-report p {
+  margin: 0 0 10px;
+}
+
+.geo-quiz-local-report p:last-child {
+  margin-bottom: 0;
+}
+
+.geo-quiz-blend {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0;
+  max-width: 560px;
+}
+
+.geo-quiz-blend-row {
+  display: grid;
+  gap: 4px 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.geo-quiz-blend-row span {
+  color: #263238;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.geo-quiz-blend-row strong {
+  color: #b6482a;
+}
+
+.geo-quiz-blend-row i {
+  background: #2f7f73;
+  border-radius: 999px;
+  display: block;
+  grid-column: 1 / -1;
+  height: 7px;
+  max-width: 100%;
+}
+
+.geo-quiz-local-report-note {
+  color: #66727a;
+  font-size: 12px;
+}
+
+.geo-quiz-clue-list li {
+  color: #3c464b;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.geo-quiz-feedback {
+  background: #f8fafb;
+  border: 1px solid #dfe4e7;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.geo-quiz-feedback-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.geo-quiz-feedback-buttons button {
+  background: #fff;
+  border: 1px solid #cbd5d9;
+  border-radius: 6px;
+  color: #263238;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 7px 12px;
+}
+
+.geo-quiz-feedback-buttons button:hover,
+.geo-quiz-feedback-buttons button:focus {
+  border-color: #2f7f73;
+  outline: none;
+}
+
+.geo-quiz-feedback-buttons button.is-selected {
+  background: #e7f3f0;
+  border-color: #2f7f73;
+  box-shadow: inset 3px 0 0 #2f7f73;
+}
+
+.geo-quiz-feedback-location {
+  display: grid;
+  gap: 7px;
+  margin: 2px 0 10px;
+}
+
+.geo-quiz-feedback-location[hidden] {
+  display: none;
+}
+
+.geo-quiz-feedback-location label {
+  color: #3c464b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.geo-quiz-feedback-location div {
+  display: flex;
+  gap: 8px;
+}
+
+.geo-quiz-feedback-location input {
+  background: #fff;
+  border: 1px solid #cbd5d9;
+  border-radius: 6px;
+  color: #263238;
+  flex: 1 1 auto;
+  min-height: 36px;
+  min-width: 0;
+  padding: 7px 10px;
+}
+
+.geo-quiz-feedback-location input:focus {
+  border-color: #2f7f73;
+  outline: none;
+}
+
+.geo-quiz-feedback-location button {
+  background: #2f7f73;
+  border: 1px solid #2f7f73;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 7px 12px;
+}
+
+.geo-quiz-feedback p {
+  color: #66727a;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.geo-quiz-results-actions {
+  border-top: 1px solid #dfe4e7;
+  margin-top: 0;
+  padding: 18px 24px 24px;
+}
+
+.geo-quiz-share-status {
+  color: #66727a;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: -16px 24px 22px;
+  min-height: 18px;
+}
+
+.geo-quiz-sources {
+  color: #4c5961;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 22px 0 0;
+}
+
+.geo-quiz-sources h2 {
+  color: #202124;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.geo-quiz-sources ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.geo-quiz-sources li {
+  margin-bottom: 8px;
+}
+
+.geo-quiz-sources a {
+  color: #2f7f73;
+  font-weight: 700;
+}
+
+.geo-quiz-explainer {
+  border-top: 1px solid #dfe4e7;
+  color: #3c464b;
+  line-height: 1.6;
+  margin: 28px 0 0;
+  padding: 28px 0 0;
+}
+
+.geo-quiz-explainer h2,
+.geo-quiz-explainer h3 {
+  color: #202124;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.geo-quiz-explainer h2 {
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+
+.geo-quiz-explainer h3 {
+  font-size: 19px;
+  margin: 24px 0 8px;
+}
+
+.geo-quiz-explainer p {
+  font-size: 15px;
+  margin: 0 0 13px;
+  max-width: 880px;
+}
+
+.geo-quiz-map-legend {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(32, 33, 36, 0.16);
+  color: #263238;
+  font-size: 12px;
+  line-height: 1.3;
+  max-width: 240px;
+  padding: 10px 11px;
+}
+
+.geo-quiz-map-legend strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.geo-quiz-map-legend span {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.geo-quiz-map-legend i {
+  border-radius: 999px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.geo-quiz-legend-swatch {
+  display: inline-block;
+  height: 10px;
+  width: 18px;
+}
+
+.geo-quiz-legend-swatch-red {
+  background: #d85b32;
+}
+
+.geo-quiz-legend-swatch-purple {
+  background: #9a6fc2;
+}
+
+.geo-quiz-legend-swatch-dark {
+  background: #263238;
+}
+
+.geo-quiz-legend-dot {
+  background: #fff;
+  border: 2px solid #263238;
+  height: 9px;
+  width: 9px;
+}
+
+.geo-quiz-legend-ring {
+  background: transparent;
+  border: 3px solid #10211f;
+  height: 12px;
+  width: 12px;
+}
+
+@media (max-width: 991px) {
+  .geo-quiz-map {
+    height: 440px;
+  }
+}
+
+@media (max-width: 600px) {
+  .geo-quiz-intro {
+    padding: 30px 0 26px;
+  }
+
+  .geo-quiz-intro h1 {
+    font-size: 32px;
+  }
+
+  .geo-quiz-lede {
+    font-size: 16px;
+  }
+
+  .geo-quiz-panel,
+  .geo-quiz-result-summary,
+  .geo-quiz-map-layout,
+  .geo-quiz-results-detail {
+    padding: 16px;
+  }
+
+  .geo-quiz-results-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .geo-quiz-mode {
+    align-items: stretch;
+  }
+
+  .geo-quiz-mode-options {
+    width: 100%;
+  }
+
+  .geo-quiz-mode-options button {
+    flex: 1 1 0;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .geo-quiz-question h2,
+  .geo-quiz-result-summary h2 {
+    font-size: 24px;
+  }
+
+  .geo-quiz-option {
+    font-size: 16px;
+  }
+
+  .geo-quiz-visual {
+    margin-bottom: 10px;
+  }
+
+  .geo-quiz-visual i {
+    font-size: 36px;
+  }
+
+  .geo-quiz-map {
+    height: 360px;
+  }
+
+  .geo-quiz-actions {
+    flex-direction: column-reverse;
+  }
+
+  .geo-quiz-feedback-location div {
+    flex-direction: column;
+  }
+
+  .geo-quiz-button {
+    width: 100%;
+  }
+
+  .home-geo-quiz-callout,
+  .home-daily-idiom-callout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-geo-quiz-callout a,
+  .home-daily-idiom-callout a {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+
+  .home-callout-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+.component-list,
+.related-character-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.component-list li,
+.related-character-list li {
+  border: 1px solid $grey-color-light;
+  border-radius: 4px;
+  font-size: 22px;
+  min-width: 42px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.word-cloud {
+  line-height: 2.2;
+}
+
+.word-cloud span {
+  background: $grey-color-light;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 3px;
+  padding: 2px 8px;
+}
+#speed-slider {
+  background: $grey-color-light;
+}
+
+#speed-slider::-webkit-slider-thumb,
+#speed-slider::-moz-range-thumb,
+#speed-slider::-ms-thumb {
+  background: $brand-color;
+}
+
+// Navigation styling
+@media (min-width: 768px) {
+  .navbar-nav > li.active > a,
+  .navbar-nav > li.active > a:hover,
+  .navbar-nav > li.active > a:focus {
+    background-color: transparent;
+  }
+}
+
+// Consistent corner treatment based on the Share button
+.btn,
+.form-control,
+.demo-target,
+.practice-info-card,
+.practice-sidebar .language-script-settings,
+.script-segment,
+.script-segment label,
+.practice-secondary-tools label,
+.language-toggle-options label,
+.idioms-daily-card,
+.idiom-card,
+.idioms-seo-copy,
+.idioms-missing,
+.idioms-category-promo-grid button,
+.home-geo-quiz-callout,
+.home-daily-idiom-callout,
+.geo-quiz-privacy,
+.geo-quiz-panel,
+.geo-quiz-results,
+.geo-quiz-mode-options,
+.geo-quiz-mode-options button,
+.geo-quiz-option,
+.geo-quiz-result-summary,
+.geo-quiz-result-meta span,
+.geo-quiz-map,
+.geo-quiz-map-insight,
+.geo-quiz-local-report,
+.geo-quiz-feedback,
+.geo-quiz-feedback-buttons button,
+.geo-quiz-feedback-location input,
+.geo-quiz-feedback-location button,
+.geo-quiz-map-legend,
+.modal-content,
+.well,
+.panel,
+.navbar-wrapper .language-switch-item,
+.navbar-wrapper .navbar-nav > .language-switch-item > a.language-option,
+.mobile-language-switch,
+.mobile-language-switch a {
+  border-radius: $ui-radius;
+}
+
+// HSK 1 character explorer
+.hsk-explorer {
+  color: $text-color;
+  max-width: 1240px;
+}
+
+.hsk-explorer > h1 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hsk-explorer > .lead {
+  color: $muted-text-color;
+  max-width: 900px;
+}
+
+.hsk-about,
+.hsk-vocabulary {
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  margin-top: 24px;
+  padding: 14px 16px;
+}
+
+.hsk-about summary,
+.hsk-vocabulary summary {
+  color: $text-color;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.hsk-about p {
+  color: $muted-text-color;
+  line-height: 1.6;
+  margin: 12px 0 2px;
+  max-width: 900px;
+}
+
+.hsk-browser > h2,
+.hsk-continue > h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.hsk-search {
+  display: block;
+  margin: 18px 0 14px;
+  position: relative;
+}
+
+.hsk-script-choice {
+  border: 0;
+  margin: 16px 0 14px;
+  max-width: 460px;
+  padding: 0;
+}
+
+.hsk-script-choice legend {
+  border: 0;
+  color: $muted-text-color;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.hsk-script-choice .script-segment {
+  width: 100%;
+}
+
+.hsk-search i {
+  color: $muted-text-color;
+  font-size: 16px;
+  left: 16px;
+  pointer-events: none;
+  position: absolute;
+  top: 17px;
+}
+
+.hsk-search input {
+  background: $card-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  color: $text-color;
+  font-size: 17px;
+  height: 50px;
+  padding: 10px 16px 10px 44px;
+  width: 100%;
+}
+
+.hsk-search input:focus,
+.hsk-controls input:focus,
+.hsk-controls select:focus {
+  border-color: $brand-color;
+  box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.14);
+  outline: none;
+}
+
+.hsk-controls {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hsk-controls label {
+  color: $muted-text-color;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.hsk-controls label > span {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.hsk-controls input,
+.hsk-controls select {
+  background: $card-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  color: $text-color;
+  font-size: 14px;
+  font-weight: 400;
+  height: 42px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.hsk-filter-summary {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+  min-height: 30px;
+}
+
+.hsk-filter-summary > strong {
+  margin-right: 4px;
+}
+
+.hsk-active-filters {
+  display: contents;
+}
+
+.hsk-active-filters button {
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  color: $text-color;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.hsk-clear-filters {
+  background: transparent;
+  border: 0;
+  color: $brand-color;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px;
+}
+
+.hsk-card-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hsk-card {
+  background: $card-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 16px;
+  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.hsk-card[hidden] {
+  display: none;
+}
+
+.hsk-card:hover,
+.hsk-card:focus {
+  border-color: $brand-color;
+  box-shadow: 0 5px 16px rgba(28, 18, 8, 0.1);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.hsk-card-character {
+  color: $text-color;
+  display: block;
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.hsk-card-character:hover,
+.hsk-card-character:focus {
+  color: $brand-color;
+  text-decoration: none;
+}
+
+.hsk-readings {
+  border-bottom: 1px solid $grid-line-color;
+  border-top: 1px solid $grid-line-color;
+  margin: 0 0 12px;
+  padding: 9px 0;
+}
+
+.hsk-readings > div {
+  align-items: baseline;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 54px minmax(0, 1fr);
+}
+
+.hsk-readings > div + div {
+  margin-top: 5px;
+}
+
+.hsk-readings dt,
+.hsk-readings dd {
+  font-size: 13px;
+  margin: 0;
+}
+
+.hsk-readings dt {
+  color: $muted-text-color;
+  font-weight: 700;
+}
+
+.hsk-readings dd {
+  color: $text-color;
+  font-weight: 600;
+}
+
+.hsk-speak {
+  background: transparent;
+  border: 0;
+  color: $brand-color;
+  margin-left: 4px;
+  padding: 2px 4px;
+}
+
+.hsk-card-meaning {
+  color: $text-color;
+  flex: 1 1 auto;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.hsk-card-meta {
+  color: $muted-text-color;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.hsk-radical-filter {
+  background: transparent;
+  border: 0;
+  color: $brand-color;
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.hsk-practice-link {
+  border-top: 1px solid $grid-line-color;
+  color: $brand-color;
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  padding-top: 10px;
+  text-align: right;
+}
+
+.hsk-load-more {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.hsk-load-more p {
+  color: $muted-text-color;
+  margin: 0;
+}
+
+.hsk-load-more button,
+.hsk-continue a,
+.hsk-continue button {
+  background: $card-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  color: $brand-color;
+  font-weight: 700;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
+.hsk-load-more button:hover,
+.hsk-load-more button:focus,
+.hsk-continue a:hover,
+.hsk-continue a:focus,
+.hsk-continue button:hover,
+.hsk-continue button:focus {
+  background: $brand-color;
+  border-color: $brand-color;
+  color: $background-color;
+  text-decoration: none;
+}
+
+.hsk-empty {
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $ui-radius;
+  color: $muted-text-color;
+  padding: 24px;
+  text-align: center;
+}
+
+.hsk-vocabulary summary span {
+  color: $muted-text-color;
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.hsk-vocabulary .word-cloud {
+  margin-top: 16px;
+}
+
+.hsk-continue > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1100px) {
+  .hsk-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .hsk-controls,
+  .hsk-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hsk-explorer > h1 {
+    font-size: 30px;
+  }
+
+  .hsk-controls,
+  .hsk-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hsk-card {
+    min-height: 0;
+  }
+
+  .hsk-continue > div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+// Keep the learning task ahead of secondary discovery links.
+.practice-hero {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.practice-hero-copy { min-width: 0; }
+.practice-intro { margin-bottom: 16px; }
+@media (min-width: 901px) {
+  .practice-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas: "intro sponsor" "banner sponsor";
+    align-items: center;
+    gap: 16px 34px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid $border-color;
+  }
+  .practice-intro .practice-hero {
+    grid-area: intro;
+    margin: 0;
+    padding: 0;
+  }
+  .practice-intro > .site-ad {
+    margin: 0 auto;
+    padding: 10px 14px;
+    border: 1px solid $border-color;
+    border-radius: $ui-radius;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .practice-intro > .site-ad--desktop-banner { grid-area: banner; }
+  .practice-intro > .site-ad--desktop { grid-area: sponsor; }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .practice-intro { grid-template-areas: "intro sponsor" "banner banner"; }
+}
+
+.practice-explore {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px auto;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .practice-hero { padding: 8px 0; margin-bottom: 16px; }
+  .practice-hero h1 { font-size: 26px; }
+  .practice-hero .practice-hero-description { font-size: 14px; }
+  .practice-hero .home-tutor-link { margin: 8px 0 0; }
+}
+
+@media (min-width: 992px) {
+  .navbar-wrapper .navbar > .container {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+// Beginner characters responsive styling
+@media (max-width: 768px) {
+  .beginner-chars {
+    max-width: 100% !important;
+  }
+  .beginner-chars-content {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .char-buttons {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+// Parchment and ink theme
+html,
+body {
+  background-color: $background-color;
+  color: $text-color;
+}
+
+body {
+  min-height: 100vh;
+}
+
+a,
+.btn-link,
+.pronunciation-button-compact {
+  color: $brand-color;
+}
+
+a:hover,
+a:focus,
+.btn-link:hover,
+.btn-link:focus,
+.pronunciation-button:hover:not(:disabled),
+.pronunciation-button:focus:not(:disabled),
+.pronunciation-button.is-speaking {
+  color: darken($brand-color, 8%);
+}
+
+hr,
+.featurette-divider,
+.page-header {
+  border-color: $border-color;
+}
+
+.text-muted,
+small,
+.char-unavailable,
+.reference-breadcrumb,
+.idioms-kicker,
+.idioms-lede,
+.idioms-status,
+.idioms-category,
+.idiom-script-label,
+.geo-quiz-mode span,
+.geo-quiz-progress span,
+.geo-quiz-question-note,
+.geo-quiz-muted,
+.geo-quiz-share-status,
+.geo-quiz-map-note,
+.geo-quiz-local-report-note,
+.char-item .desc {
+  color: $muted-text-color !important;
+}
+
+.demo-target,
+.modal-content,
+.dropdown-menu,
+.panel,
+.idioms-daily,
+.idioms-daily-card,
+.idiom-card,
+.idioms-seo-copy,
+.idioms-category-promo-grid button,
+.geo-quiz-panel,
+.geo-quiz-results,
+.geo-quiz-privacy,
+.geo-quiz-option,
+.geo-quiz-feedback-buttons button,
+.geo-quiz-feedback-location input,
+.geo-quiz-result-meta span,
+.geo-quiz-map-legend,
+.radio-label,
+.form-control,
+input,
+select,
+textarea,
+table,
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  background-color: $card-color;
+  border-color: $border-color;
+  color: $text-color;
+}
+
+.well,
+.language-script-settings,
+.beginner-chars-modal-header,
+.example-box,
+.char-grid,
+.idioms-header,
+.idioms-seo,
+.home-geo-quiz-callout,
+.home-daily-idiom-callout,
+.geo-quiz-intro,
+.geo-quiz-mode-options,
+.geo-quiz-result-summary,
+.geo-quiz-map-insight,
+.geo-quiz-local-report,
+.geo-quiz-feedback,
+.word-cloud span {
+  background-color: $surface-color !important;
+  border-color: $border-color;
+}
+
+.btn-primary,
+.btn-info,
+.radio-label:has(input[type="radio"]:checked),
+.idioms-daily-actions .idiom-practice-link,
+.idioms-category-promo-grid button:hover,
+.idioms-category-promo-grid button:focus,
+.home-geo-quiz-callout a,
+.home-daily-idiom-callout .home-callout-primary,
+.geo-quiz-mode-options button.is-selected,
+.geo-quiz-progress-bar,
+.geo-quiz-button,
+.geo-quiz-feedback-location button,
+.geo-quiz-blend-row i {
+  background-color: $brand-color;
+  border-color: $brand-color;
+  color: $background-color;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-info:hover,
+.btn-info:focus,
+.idioms-daily-actions .idiom-practice-link:hover,
+.idioms-daily-actions .idiom-practice-link:focus,
+.home-geo-quiz-callout a:hover,
+.home-geo-quiz-callout a:focus,
+.home-daily-idiom-callout .home-callout-primary:hover,
+.home-daily-idiom-callout .home-callout-primary:focus,
+.geo-quiz-button:hover,
+.geo-quiz-button:focus {
+  background-color: darken($brand-color, 8%);
+  border-color: darken($brand-color, 8%);
+  color: $background-color;
+}
+
+.radio-label:hover,
+.geo-quiz-option:hover,
+.geo-quiz-option:focus,
+.geo-quiz-feedback-buttons button:hover,
+.geo-quiz-feedback-buttons button:focus,
+.geo-quiz-feedback-location input:focus {
+  border-color: $brand-color;
+}
+
+.geo-quiz-option.is-selected,
+.geo-quiz-feedback-buttons button.is-selected {
+  background: $surface-color;
+  border-color: $brand-color;
+  box-shadow: inset 4px 0 0 $brand-color;
+}
+
+.character-tool-link,
+.component-list li,
+.related-character-list li,
+.idioms-toolbar input,
+.idioms-toolbar select,
+.idioms-daily-more,
+.home-daily-idiom-callout .home-callout-secondary,
+.geo-quiz-button-secondary {
+  background-color: $card-color;
+  border-color: $border-color;
+  color: $text-color;
+}
+
+.book-spine,
+.idiom-card {
+  border-left: 5px solid $brand-color;
+}
+
+#speed-slider,
+#speed-slider::-moz-range-track,
+#speed-slider::-ms-fill-lower,
+#speed-slider::-ms-fill-upper {
+  background: $grid-line-color;
+}
+
+.site-footer {
+  background: $footer-color;
+  color: $background-color;
+  margin-bottom: -40px;
+  padding: 30px 0 40px;
+}
+
+.site-footer a,
+.site-footer .footer-separator {
+  color: $footer-accent;
+  border-color: $footer-accent;
+}
+
+.navbar-inverse .navbar-brand,
+.navbar-inverse .navbar-nav > li > a,
+.navbar-inverse .navbar-toggle {
+  color: $background-color;
+}
+
+.navbar-inverse .navbar-toggle .icon-bar {
+  background-color: $background-color;
+}
+
+.stroke-rules-table {
+  background-color: $card-color !important;
+}
+
+.navbar-wrapper .language-switch-item {
+  align-items: center;
+  background: rgba(242, 232, 208, 0.14);
+  border: 1px solid rgba(242, 232, 208, 0.42);
+  border-radius: 999px;
+  display: flex;
+  gap: 2px;
+  margin: 10px 0 10px 16px;
+  padding: 3px;
+}
+
+.mobile-language-switch {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .navbar-wrapper .navbar-collapse .language-switch-item {
+    display: none;
+  }
+
+  .mobile-language-switch {
+    align-items: center;
+    background: rgba(242, 232, 208, 0.14);
+    border: 1px solid rgba(242, 232, 208, 0.42);
+    border-radius: 999px;
+    display: flex;
+    float: right;
+    gap: 1px;
+    margin: 9px 7px 0 0;
+    padding: 2px;
+  }
+
+  .mobile-language-switch a {
+    border-radius: 999px;
+    color: rgba(242, 232, 208, 0.7);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 25px;
+    min-width: 29px;
+    padding: 0 6px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .mobile-language-switch a:hover,
+  .mobile-language-switch a:focus,
+  .mobile-language-switch a.is-current {
+    background: $background-color;
+    color: $navigation-color;
+  }
+
+  .navbar-wrapper .navbar-toggle {
+    margin-left: 3px;
+  }
+}
+
+.navbar-wrapper .navbar-nav > .language-switch-item > a.language-option {
+  color: rgba(242, 232, 208, 0.62);
+  border-radius: 999px;
+  line-height: 24px;
+  margin: 0;
+  min-width: 36px;
+  padding: 3px 8px;
+  text-align: center;
+}
+
+.navbar-wrapper .navbar-nav > .language-switch-item > a.language-option:hover,
+.navbar-wrapper .navbar-nav > .language-switch-item > a.language-option:focus,
+.navbar-wrapper .navbar-nav > .language-switch-item > a.language-option.is-current {
+  background: $background-color;
+  color: $navigation-color;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-top: 122px;
+  }
+
+  .navbar-wrapper .navbar {
+    border-radius: 0;
+    box-shadow: 0 5px 14px rgba(28, 18, 8, 0.16);
+    min-height: 72px;
+  }
+
+  .navbar-wrapper .navbar > .container {
+    align-items: center;
+    display: flex;
+  }
+
+  .navbar-wrapper .navbar-header {
+    flex: 0 0 auto;
+  }
+
+  .navbar-wrapper .navbar-collapse {
+    display: flex !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .navbar-wrapper .navbar-nav {
+    align-items: center;
+    display: flex;
+    float: none !important;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .navbar-wrapper .navbar-brand {
+    font-size: 18px;
+    font-weight: 700;
+    height: 70px;
+    line-height: 30px;
+    padding-bottom: 20px;
+    padding-top: 20px;
+  }
+
+  .navbar-wrapper .navbar-nav > li > a {
+    border-radius: 5px;
+    font-size: 16px;
+    margin: 6px 2px;
+    padding: 19px 11px;
+  }
+
+  .navbar-wrapper .navbar-nav > .language-switch-item > a.language-option {
+    padding: 3px 8px;
+  }
+
+  .navbar-wrapper .navbar-inverse .navbar-nav > .active > a,
+  .navbar-wrapper .navbar-inverse .navbar-nav > .active > a:hover,
+  .navbar-wrapper .navbar-inverse .navbar-nav > .active > a:focus {
+    background: $background-color;
+    color: $navigation-color;
+  }
+}
+
+// Keep later component rules from overriding the shared corner radius.
+.practice-hero-promos .home-geo-quiz-callout,
+.practice-hero-promos .home-daily-idiom-callout,
+.navbar-wrapper .language-switch-item,
+.navbar-wrapper .navbar-nav > .language-switch-item > a.language-option,
+.mobile-language-switch,
+.mobile-language-switch a {
+  border-radius: $ui-radius;
+}
+
+.worksheet-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  gap: 24px;
+  align-items: start;
+  margin: 24px 0;
+}
+.worksheet-workspace .pronunciation-guide-card { margin: 0; }
+.worksheet-actions, .worksheet-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.worksheet-page textarea { font-size: 24px; resize: vertical; }
+.worksheet-page #worksheet-help { font-size: 13px; margin: 8px 0 18px; }
+.worksheet-preview { text-align: center; }
+.worksheet-preview figcaption { font-weight: 600; }
+.worksheet-diagram { min-height: 240px; margin: 16px auto; font-size: 120px; }
+.worksheet-diagram svg { max-width: 100%; height: auto; }
+.worksheet-tracing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0;
+  border-top: 1px solid $border-color;
+  border-left: 1px solid $border-color;
+}
+.worksheet-tracing span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  color: #bdbdbd;
+  border-right: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+}
+@media (max-width: 767px) {
+  .worksheet-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+.worksheet-reading-options { border: 0; padding: 0; margin: 20px 0 0; }
+.worksheet-reading-options legend { font-size: 14px; font-weight: 600; border: 0; margin-bottom: 8px; }
+.worksheet-reading-options label { display: inline-flex; align-items: center; gap: 6px; margin: 0 16px 8px 0; }
+.worksheet-reading-options input { margin: 0; }
+.worksheet-readings { font-size: 14px; min-height: 20px; }

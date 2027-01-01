@@ -1,0 +1,356 @@
+---
+layout: default.zh-Hant
+title: How To – Stroke Order
+permalink: /tw/howto/stroke-order/
+---
+
+<style>
+  .char {
+    font-size: 2em;
+    font-weight: 600;
+  }
+  .example-box {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 15px 0;
+  }
+  .example-item {
+    margin-bottom: 8px;
+  }
+  .example-item:last-child {
+    margin-bottom: 0;
+  }
+  .char-grid {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 15px;
+    background-color: #f8f9fa;
+    padding: 0 10px; /* tighter vertical padding on desktop */
+    border-radius: 6px;
+    margin: 0;
+    flex-wrap: wrap;
+  }
+  .char-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 0 1 calc(33.333% - 20px);
+    max-width: calc(33.333% - 10px);
+  }
+  .char-item .char {
+    font-size: 24px;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .char-item .desc {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    text-align: center;
+    margin-top: 0;
+  }
+  .char-item .desc strong {
+    margin-right: 10px; /* Added space between dash line and words */
+    margin-left: 10px;
+  }
+  .char-grid.single-row {
+    flex-wrap: nowrap;
+  }
+  .char-grid.single-row .char-item {
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: auto;
+  }
+  .char-grid.stroke-grid .char-item {
+    flex: 0 1 calc(25% - 15px);
+    max-width: calc(25% - 15px);
+    margin-bottom: 5px;
+  }
+  .char-grid.stroke-grid .char-item .char {
+    font-size: 2em;
+  }
+  @media (width: 768px) {
+    .char-grid {
+      flex-wrap: wrap;
+    }
+    .char-grid.single-row {
+      flex-wrap: wrap;
+    }
+    .char-item {
+      flex: 0 1 calc(50% - 15px);
+      max-width: calc(50% - 15px);
+    }
+    .char-grid.stroke-grid .char-item {
+      flex: 0 1 calc(33.333% - 12px);
+      max-width: calc(33.333% - 12px);
+    }
+  }
+
+  /* Extra vertical padding for stroke grid only on small screens */
+  @media (max-width: 600px) {
+    .char-grid.stroke-grid {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+  }
+    .char-grid.stroke-grid .char-item {
+      flex: 0 1 calc(50% - 10px); /* Adjusted width for better spacing */
+      max-width: calc(50% - 10px); /* Ensures proper alignment */
+    }
+    .char-item .desc strong {
+      display: block; /* Moves the dash line and words to separate lines */
+    }
+
+  /* Stroke rules table buttons */
+  .stroke-rules-table .btn {
+    font-size: 18px;
+    padding: 5px 8px;
+    border-radius: 3px;
+  }
+
+  /* Align rule text and arrows in first column */
+  .stroke-rule-left,
+  .stroke-rule-arrow,
+  .stroke-rule-right {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .stroke-rule-left {
+    min-width: 120px; /* desktop alignment */
+  }
+  .stroke-rule-arrow {
+    width: 24px;
+    text-align: center;
+  }
+  .stroke-rule-right {
+    margin-left: 85px; /* desktop spacing */
+  }
+
+  /* Align arrow text nicely in first column (desktop) */
+  .stroke-rules-table td:first-child {
+    white-space: nowrap;
+  }
+
+  /* Prevent horizontal scrolling – page should scroll vertically only */
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Make main container responsive on small screens */
+  .container[style*="width: 800px"] {
+    width: 100% !important;
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+  }
+
+  /* Ensure stroke rules table fits viewport width */
+  .stroke-rules-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .stroke-rules-table td,
+  .stroke-rules-table th {
+    word-wrap: break-word;
+  }
+
+  /* Relax table alignment rules on small screens */
+  @media (max-width: 600px) {
+    .stroke-rules-table td:first-child {
+      white-space: normal; /* allow wrapping on phone */
+    }
+    .stroke-rule-left,
+    .stroke-rule-arrow,
+    .stroke-rule-right {
+      min-width: 0;
+      width: auto;
+      margin: 0;
+    }
+    .stroke-rule-right {
+      margin-left: 4px; /* small gap after arrow */
+    }
+  }
+
+  /* Make stroke rules table columns roughly 50% / 50% */
+  .stroke-rules-table td:first-child,
+  .stroke-rules-table th:first-child {
+    width: 60%;
+  }
+  .stroke-rules-table td:last-child,
+  .stroke-rules-table th:last-child {
+    width: 40%;
+  }
+
+  .char-grid.stroke-grid {
+    padding-top: 1px; /* Reduced padding to shorten height */
+    padding-bottom: 1px; /* Reduced padding to shorten height */
+    gap: 20px; /* Increased gap between columns */
+  }
+</style>
+
+<div class="container" style="max-width: 1200px; margin: 0 auto; padding-top: 40px; padding-bottom: 60px;">
+
+<h1>筆畫順序基礎</h1>
+
+<p>筆畫順序非常重要。 
+      它有助於書寫速度、識別、查字典， 
+      最重要的是，它將幫助你更好地記住漢字。</p>
+
+
+{% include ad-unit.html %}
+<h2>基本筆畫類型</h2>
+<p>漢字由基本筆畫組成。以下是主要類別：</p>
+<div class="char-grid stroke-grid">
+  <div class="char-item">
+    <span class="desc"><strong>横</strong> - <strong>Horizontal</strong></span>
+    <span class="desc">héng (P) / waang4 (J)</span>
+    <span class="char">一</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>豎</strong> - <strong>Vertical</strong></span>
+    <span class="desc">shù (P) / syu6 (J)</span>
+    <span class="char">丨</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>撇</strong> - <strong>Left diagonal</strong></span>
+    <span class="desc">piě (P) / pit3 (J)</span>
+    <span class="char">丿</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>捺</strong> - <strong>Right diagonal</strong></span>
+    <span class="desc">nà (P) / naat6 (J)</span>
+    <span class="char">㇏</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>點</strong> - <strong>Dot</strong></span>
+    <span class="desc">diǎn (P) / dim2 (J)</span>
+    <span class="char">丶</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>挑</strong> - <strong>Upward</strong></span>
+    <span class="desc">tí (P) / tiu1 (J)</span>
+    <span class="char">㇀</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>鈎</strong> - <strong>Hook</strong></span>
+    <span class="desc">gōu (P) / ngau1 (J)</span>
+    <span class="char">亅</span>
+  </div>
+  <div class="char-item">
+    <span class="desc"><strong>折</strong> - <strong>Bend</strong></span>
+    <span class="desc">zhé (P) / zit3 (J)</span>
+    <span class="char">乛</span>
+  </div>
+</div>
+
+<h2>筆畫順序規則</h2>
+<table class="table table-bordered stroke-rules-table" style="max-width: 100%; background-color: #f8f9fa;">
+  <tbody>
+    <tr>
+      <td><strong>基本規則</strong></td>
+      <td><strong>嘗試</strong></td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">上</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">下</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#三">三</a>
+        <a class="btn btn-xs btn-default" href="/tw/#言">言</a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">左</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">右</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#川">川</a>
+        <a class="btn btn-xs btn-default" href="/tw/#明">明</a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">橫</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">豎</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#十">十</a>
+        <a class="btn btn-xs btn-default" href="/tw/#苦">苦</a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">撇</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">捺</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#八">八</a>
+        <a class="btn btn-xs btn-default" href="/tw/#公">公</a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">外</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">內</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#回">回</a>
+        <a class="btn btn-xs btn-default" href="/tw/#向">向</a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">內</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">閉合</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#日">日</a>
+        <a class="btn btn-xs btn-default" href="/tw/#因">因</a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="stroke-rule-left">中間</span>
+        <span class="stroke-rule-arrow">➜</span>
+        <span class="stroke-rule-right">兩側</span>
+      </td>
+      <td>
+        <a class="btn btn-xs btn-default" href="/tw/#小">小</a>
+        <a class="btn btn-xs btn-default" href="/tw/#水">水</a>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+
+<h2>書寫技巧</h2>
+<ul>
+  <li>使用田字格紙。</li>
+  <li>慢慢練習，確保筆畫順序正確。</li>
+  <li>按塊記憶漢字，而不是隨機筆畫。</li>
+  <li>不要畫，要自信地<strong>寫</strong>，筆畫要有力。</li>
+  <li>經常複習！重複很重要。</li>
+</ul>
+
+<p>
+  準備好練習了嗎？返回<a href="/tw/">互動練習工具</a>，觀看任何漢字的動畫筆畫順序演示。
+</p>
+
+</div>

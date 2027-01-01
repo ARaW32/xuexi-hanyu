@@ -1,0 +1,75 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8B1A1A">
+  <meta http-equiv="refresh" content="0;url=/">
+  <link rel="canonical" href="https://hanzi.guide/">
+  <title>Hanzi Guide - Learn Chinese Characters</title>
+  <meta name="description" content="Learn to write Chinese characters with proper stroke order. Interactive stroke animations for 9000+ Hanzi.">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #F2E8D0;
+    }
+    .redirect-message {
+      text-align: center;
+      padding: 40px;
+      background: #FAF3E3;
+      border: 1px solid #C4A882;
+      border-left: 6px solid #8B1A1A;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .redirect-message h1 {
+      margin: 0 0 20px 0;
+      color: #1C1208;
+    }
+    .redirect-message p {
+      color: #6B5B45;
+      margin: 10px 0;
+    }
+    .redirect-message a {
+      color: #8B1A1A;
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    // Store the path before redirecting
+    var path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    // Strip language prefix if present
+    if (path.startsWith('cn/')) {
+      path = path.substring(3);
+    } else if (path.startsWith('tw/')) {
+      path = path.substring(3);
+    }
+    if (path && path !== '404.html') {
+      try {
+        // Decode the URL-encoded path
+        var decoded = decodeURIComponent(path);
+        sessionStorage.setItem('hanziguide_chars', decoded);
+      } catch (e) {
+        // If decoding fails, store as-is
+        sessionStorage.setItem('hanziguide_chars', path);
+      }
+    }
+    window.location.replace('/');
+  </script>
+</head>
+<body>
+  <div class="redirect-message">
+    <h1>Hanzi Guide</h1>
+    <p>Loading character practice page...</p>
+    <p><a href="/">Click here if not redirected automatically</a></p>
+  </div>
+</body>
+</html>

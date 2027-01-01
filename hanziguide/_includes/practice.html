@@ -1,0 +1,290 @@
+{% assign t = site.data.translations[page.lang] %}
+<script>
+  // Client-side router: extract chars from hash or path
+  (function() {
+    // First check for hash-based routing (e.g., /#三)
+    var hash = window.location.hash.substring(1); // Remove #
+    if (hash) {
+      try {
+        window.HANZI_PATH_CHARS = decodeURIComponent(hash);
+        console.log('Extracted chars from hash:', hash);
+        return;
+      } catch (e) {
+        console.error('Failed to decode hash:', e);
+      }
+    }
+    
+    // Fallback to path-based routing (e.g., /三)
+    var path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    // Strip language prefix if present
+    if (path.startsWith('cn/')) {
+      path = path.substring(3);
+    } else if (path.startsWith('tw/')) {
+      path = path.substring(3);
+    }
+    // Filter out language paths and special pages
+    if (path && path !== '404.html' && path !== 'index.html' && path !== 'cn' && path !== 'tw' && !path.includes('.')) {
+      // Store path for the demo script
+      window.HANZI_PATH_CHARS = decodeURIComponent(path);
+      console.log('Extracted chars from path:', path);
+    }
+  })();
+</script>
+<div class="demo container" id="practice" data-components-label="{{ t.components_label }}" data-char-unavailable="{{ t.char_unavailable }}" data-radical-label="{{ t.radical_label }}" data-radical-remainder-label="{{ t.radical_remainder_label }}" data-listen-mandarin="{{ t.listen_mandarin }}" data-listen-cantonese="{{ t.listen_cantonese }}" data-cantonese-unavailable="{{ t.cantonese_voice_unavailable }}">
+  <div class="practice-intro">
+  <header class="practice-hero">
+    <span class="practice-hero-spine" aria-hidden="true"></span>
+    <div class="practice-hero-copy">
+      <p class="practice-hero-eyebrow"><span lang="zh-Hant">寫好漢字</span> · Learn by doing</p>
+      <h1>More than stroke order.</h1>
+      <p class="practice-hero-description">Practice over 9,000 simplified and traditional Hanzi, hear Mandarin and Cantonese pronunciation, explore Chinese idioms, and discover regional language patterns—all in one free learning tool.</p>
+      <p class="home-tutor-link"><a href="/tutor/" hreflang="en">{{ t.nav.tutor }}</a></p>
+    </div>
+  </header>
+
+  {% include ad-unit.html placement="practice-top" variant="site-ad--desktop-banner" %}
+  {% include ad-unit.html placement="practice-sidebar" shape="square" slot=site.adsense_square_slot variant="site-ad--desktop" %}
+  </div>
+
+  <!-- <h4>{{ t.stroke_order_animation }}</h4>-->
+  
+  <div class="practice-workspace">
+    <section class="practice-stage" aria-label="{{ t.stroke_order_animation }}">
+      <form class="char-select-form js-char-form">
+        <label for="character-select">{{ t.character_label }}</label>
+        <div class="character-entry-row">
+          <input type="text" class="form-control character-select" id="character-select" placeholder="{{ t.character_placeholder }}" maxlength="6" value="你好" />
+          <button type="button" class="btn btn-default beginner-chars-btn" id="open-beginner-chars-btn">
+            <i class="fas fa-list"></i> {{ t.beginner_chars_title }}
+          </button>
+        </div>
+      </form>
+
+      <p class="practice-instruction">{{ t.watch_description }}</p>
+      <div class="demo-target" id="animation-target"></div>
+
+      <div class="practice-playback" role="group" aria-label="Stroke animation controls">
+        <button class="btn btn-default" id="animate-reset"><i class="fas fa-undo"></i> {{ t.reset }}</button>
+        <button class="btn btn-default" id="animate-prev"><i class="fas fa-chevron-left"></i> {{ t.prev }}</button>
+        <button class="btn btn-primary" id="animate-play"><i class="fas fa-play"></i> {{ t.play }}</button>
+        <button class="btn btn-default" id="animate-next">{{ t.next }} <i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <div class="practice-playback-settings">
+        <div class="practice-setting-group">
+          <span class="practice-setting-label">{{ t.practice_aids }}</span>
+          <div class="practice-secondary-tools" aria-label="Practice display modes">
+            <label><input type="checkbox" checked="checked" id="animation-show-outline" /> <span>{{ t.show_outline }}</span></label>
+            <label><input type="checkbox" id="draw-mode" /> <span>{{ t.draw_next_stroke }}</span></label>
+            <label><input type="checkbox" id="xray-mode" /> <span>{{ t.xray_stroke_order }}</span></label>
+          </div>
+        </div>
+
+        <div class="practice-setting-group speed-slider-group">
+          <label for="speed-slider" class="practice-setting-label">{{ t.stroke_speed }}</label>
+          <div class="practice-speed-control">
+            <input type="range" id="speed-slider" min="0.25" max="2" step="0.25" value="1">
+            <small id="speed-slider-label">1×</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-utility-actions">
+        <button class="btn btn-info" id="share-btn"><i class="fas fa-share-alt"></i> {{ t.share }}</button>
+        <a class="btn btn-default" id="practice-pdf-link" href="/pdf"><i class="fas fa-file-pdf"></i> {{ t.practice_pdf }}</a>
+        <button class="btn btn-default" id="open-export-gif-btn" type="button"><i class="fas fa-download"></i> {{ t.export_gif }}</button>
+      </div>
+      <p class="text-muted practice-pdf-description">{{ t.practice_pdf_description }} <a href="/worksheets/" hreflang="en">Preview worksheets</a></p>
+      {% include ad-unit.html placement="practice-mobile" variant="site-ad--mobile" %}
+    </section>
+
+    <aside class="practice-sidebar">
+      <section class="practice-info-card practice-character-settings">
+        <h2>{{ t.character_settings }}</h2>
+
+        <div class="practice-setting-group">
+          <span class="practice-setting-label">{{ t.character_form }}</span>
+          <div class="script-segment" role="group" aria-label="{{ t.character_form }}">
+            <label><input type="radio" name="script-type" value="simplified" checked /> <span>{{ t.script_simplified }}</span></label>
+            <label><input type="radio" name="script-type" value="traditional" /> <span>{{ t.script_traditional }}</span></label>
+          </div>
+        </div>
+
+      </section>
+
+      <div id="translation-display" class="practice-info-card translation-display-position" style="display: none;" role="status" aria-live="polite" aria-atomic="true">
+        <strong>{{ t.translation_label }}</strong>
+        <span id="translation-text"></span>
+      </div>
+
+      <section class="practice-info-card practice-pronunciation">
+        <h2>{{ t.language_label }}</h2>
+        <p class="text-muted pronunciation-description">{{ t.pronunciation_description }}</p>
+        <p class="text-muted"><a href="/howto/pinyin-jyutping-tones/" hreflang="en">{{ t.nav.pronunciation }}</a></p>
+        <div class="language-toggle-options" aria-label="Language and romanization options">
+          <label><input type="checkbox" checked="checked" id="show-mandarin" /> <span>{{ t.mandarin_label }}</span></label>
+          <label><input type="checkbox" id="show-cantonese" /> <span>{{ t.cantonese_label }}</span></label>
+        </div>
+        <div class="pronunciation-actions" id="pronunciation-actions" hidden></div>
+        <details class="practice-syllables" id="practice-syllables" data-initial="{{ t.syllable_initial }}" data-final="{{ t.syllable_final }}" data-tone="{{ t.syllable_tone }}" data-none="{{ t.syllable_none }}" data-neutral="{{ t.syllable_neutral }}" hidden>
+          <summary><svg class="practice-syllable-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m5 3 5 5-5 5" /></svg><span>{{ t.syllable_breakdown }}</span></summary>
+          <p class="text-muted">{{ t.syllable_note }} <a href="/howto/pinyin-jyutping-tones/#sound-tables" hreflang="en">{{ t.nav.pronunciation }}</a></p>
+          <div class="practice-syllable-list" data-syllable-list></div>
+        </details>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<nav class="practice-explore container" aria-label="{{ t.nav.howto | default: 'Explore' }}">
+  <a href="{% if page.lang == 'zh' %}/cn{% elsif page.lang == 'zh-Hant' %}/tw{% endif %}/idioms/">{{ t.nav.idioms }}</a>
+  <span aria-hidden="true">·</span>
+  <a href="{% if page.lang == 'zh' %}/cn{% elsif page.lang == 'zh-Hant' %}/tw{% endif %}/geo-quiz/">{{ t.nav.geo_quiz }}</a>
+</nav>
+
+{% include gif-export-dialog.html %}
+
+<!-- Beginner Characters Modal -->
+<div id="beginner-chars-modal" class="beginner-chars-modal" style="display: none;">
+  <div class="beginner-chars-modal-overlay"></div>
+  <div class="beginner-chars-modal-content">
+    <div class="beginner-chars-modal-header">
+      <h4 style="margin: 0; font-size: 18px;">{{ t.beginner_chars_title }}</h4>
+      <button type="button" class="close-modal-btn" id="close-beginner-chars-btn">×</button>
+    </div>
+    <div class="beginner-chars-modal-body">
+      <form id="english-search-form" class="english-search-form"
+        data-loading="{{ t.english_search.loading }}" data-found="{{ t.english_search.found }}"
+        data-empty="{{ t.english_search.empty }}" data-error="{{ t.english_search.error }}">
+        <label for="english-search">{{ t.english_search.label }}</label>
+        <div class="character-entry-row">
+          <input type="search" class="form-control" id="english-search" placeholder="{{ t.english_search.placeholder }}" maxlength="80" aria-describedby="english-search-status" />
+          <button type="submit" class="btn btn-default">{{ t.english_search.button }}</button>
+        </div>
+        <p id="english-search-status" role="status" aria-live="polite"></p>
+        <ul id="english-search-results" class="english-search-results"></ul>
+      </form>
+
+      <div class="char-category" id="recent-chars-section" style="margin-bottom: 15px; display: none;">
+        <div style="font-size: 12px; color: #999; margin-bottom: 8px; font-weight: 500; display: flex; align-items: center;">
+          <span>{{ t.recent_chars_title }}</span>
+          <button type="button" class="btn btn-link btn-xs" id="clear-recent-chars-btn" style="padding: 0 0 0 8px; font-size: 12px; color: #999; text-decoration: none; line-height: 1;">
+            <i class="fas fa-times"></i> {{ t.clear_recent_chars }}
+          </button>
+        </div>
+        <div class="char-buttons" id="recent-chars-container"></div>
+      </div>
+
+      <div class="char-category" style="margin-bottom: 15px;">
+        <span style="font-size: 12px; color: #999; margin-bottom: 8px; font-weight: 500; display: block;">{{ t.basic_numbers }}</span>
+        <div class="char-buttons">
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="一" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">一</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="二" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">二</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="三" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">三</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="四" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">四</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="五" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">五</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="六" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">六</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="七" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">七</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="八" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">八</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="九" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">九</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="十" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">十</button>
+        </div>
+      </div>
+
+      <div class="char-category" style="margin-bottom: 15px;">
+        <span style="font-size: 12px; color: #999; margin-bottom: 8px; font-weight: 500; display: block;">{{ t.common_greetings }}</span>
+        <div class="char-buttons">
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="你" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">你</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="好" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">好</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="我" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">我</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="他" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">他</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="她" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">她</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="谢" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">谢</button>
+        </div>
+      </div>
+
+      <div class="char-category" style="margin-bottom: 15px;">
+        <span style="font-size: 12px; color: #999; margin-bottom: 8px; font-weight: 500; display: block;">{{ t.simple_chars }}</span>
+        <div class="char-buttons">
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="人" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">人</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="口" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">口</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="日" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">日</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="月" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">月</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="水" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">水</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="火" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">火</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="木" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">木</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="山" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">山</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="田" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">田</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="大" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">大</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="小" style="margin: 2px; min-width: 38px; padding: 3px 8px; font-size: 13px;">小</button>
+        </div>
+      </div>
+
+      <div class="char-category">
+        <span style="font-size: 12px; color: #999; margin-bottom: 8px; font-weight: 500; display: block;">{{ t.common_words }}</span>
+        <div class="char-buttons">
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="你好" style="margin: 2px; padding: 3px 8px; font-size: 13px;">你好</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="谢谢" style="margin: 2px; padding: 3px 8px; font-size: 13px;">谢谢</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="早上好" style="margin: 2px; padding: 3px 8px; font-size: 13px;">早上好</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="晚安" style="margin: 2px; padding: 3px 8px; font-size: 13px;">晚安</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="爸爸" style="margin: 2px; padding: 3px 8px; font-size: 13px;">爸爸</button>
+          <button class="btn btn-sm btn-outline-secondary char-btn" data-char="妈妈" style="margin: 2px; padding: 3px 8px; font-size: 13px;">妈妈</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Marketing messaging and featurettes
+================================================== -->
+<!-- Wrap the rest of the page in another container to center all the content. -->
+
+<div class="container marketing">
+  <hr class="featurette-divider marketing-top-divider" />
+  <div class="sub-features">
+    <div class="sub-feature">
+      <h2>{{ t.features.characters_count }}</h2>
+      <p>
+        {{ t.features.characters_desc }}
+      </p>
+    </div>
+    <div class="sub-feature middle-subfeature">
+      <h2>{{ t.features.proper_stroke_order }}</h2>
+      <p>
+        {{ t.features.proper_stroke_desc }}
+      </p>
+    </div>
+    <div class="sub-feature">
+      <h2>{{ t.features.free_accessible }}</h2>
+      <p>
+        {{ t.features.free_accessible_desc }}
+      </p>
+    </div>
+  </div>
+  <hr class="featurette-divider marketing-bottom-divider" />
+
+  <h2>{{ t.about }}</h2>
+
+  <p>{{ t.about_text }}</p>
+
+  <p>{{ t.data_source }}</p>
+
+  <h3>{{ t.why_learn_title }}</h3>
+  <p>{{ t.why_learn_text }}</p>
+
+  <h3>{{ t.how_it_works_title }}</h3>
+  <p>{{ t.how_it_works_text }}</p>
+
+  <h3>{{ t.duolingo_companion }}</h3>
+  <p>{{ t.duolingo_companion_text }}</p>
+
+  {% if page.lang == "en" %}
+  <h3>Chinese Dialect and Variety Quiz</h3>
+  <p>
+    Hanzi Guide also includes a <a href="/geo-quiz/">Chinese variety map quiz</a> that compares your word choices,
+    characters, and pronunciations with broad regional Chinese speech patterns. The quiz is inspired by modern
+    research on the Linguistic Atlas of Chinese Dialects and shows approximate regional matches on a map.
+  </p>
+  {% endif %}
+
+</div><!-- /.container -->

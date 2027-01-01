@@ -1,0 +1,109 @@
+---
+layout: default
+title: Mandarin and Cantonese Tone Listening Quiz
+description: Learn Mandarin or Cantonese tones with a 20-question beginner mode, reference sounds, and retries, or test all tones in a 20-question listening quiz.
+permalink: /tone-quiz/
+lang: en
+js: /assets/js/tone-quiz.js
+module: true
+ad_placement: quiz-inline
+---
+
+<main class="container pronunciation-guide tone-quiz" id="tone-quiz">
+  <header>
+    <p class="pronunciation-guide-kicker">Practice · Listening</p>
+    <h1>Which tone did you hear?</h1>
+    <p class="lead">Listen to one character, then choose its tone. The pronunciation and meaning stay hidden until you answer.</p>
+    <p><a href="/howto/pinyin-jyutping-tones/">Learn Pinyin, Jyutping, and tones first →</a></p>
+  </header>
+
+  <noscript><p class="pronunciation-guide-note">Please enable JavaScript to play audio and take the quiz. You can still <a href="/howto/pinyin-jyutping-tones/">read the tone guide</a>.</p></noscript>
+  <div data-quiz-app hidden>
+    <fieldset class="pronunciation-view-switch" data-quiz-language>
+      <legend>Choose a language</legend>
+      <label><input type="radio" name="quiz-language" value="mandarin" checked> Mandarin · Pinyin</label>
+      <label><input type="radio" name="quiz-language" value="cantonese"> Cantonese · Jyutping</label>
+    </fieldset>
+    <fieldset class="pronunciation-view-switch" data-quiz-mode>
+      <legend>Choose your level</legend>
+      <label><input type="radio" name="quiz-mode" value="beginner" checked> Beginner · two tones</label>
+      <label><input type="radio" name="quiz-mode" value="full"> Full quiz · all tones</label>
+    </fieldset>
+    <p class="tone-quiz-audio-status" data-quiz-audio-status role="status" aria-live="polite"></p>
+
+    <div data-quiz-intro>
+      <p data-quiz-description>Begin with 20 questions and just two contrasting tones. Compare reference sounds, replay as often as you like, and retry mistakes before moving on.</p>
+      <p class="pronunciation-guide-note">Audio uses your device’s installed voices. Choose a quiet place and a comfortable volume. These examples are isolated syllables; tones can sound different in connected speech.</p>
+      <button type="button" class="btn btn-primary" data-quiz-start disabled>Start listening quiz</button>
+    </div>
+
+    <section class="tone-quiz-round" data-quiz-round aria-labelledby="tone-question" hidden>
+      <div class="tone-quiz-celebration" data-quiz-celebration aria-hidden="true"></div>
+      <div class="tone-quiz-round-header">
+        <p class="tone-quiz-progress" data-quiz-progress></p>
+        <button type="button" class="tone-quiz-reset" data-quiz-reset>Start over</button>
+      </div>
+      <h2 id="tone-question" tabindex="-1">Listen, then choose the tone</h2>
+      <div class="tone-quiz-sound-row">
+        <div class="tone-quiz-audio-controls">
+          <button type="button" class="btn btn-primary tone-quiz-listen" data-quiz-listen aria-keyshortcuts="Space"><svg class="tone-quiz-speaker" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 4a11 11 0 0 1 0 16"/></svg> Listen again</button>
+          <label for="quiz-audio-speed">Audio speed
+            <select id="quiz-audio-speed" class="form-control" data-quiz-speed>
+              <option value="1">Normal</option>
+              <option value="0.25">Slow</option>
+            </select>
+          </label>
+        </div>
+        <span class="tone-quiz-character" data-quiz-character lang="zh"></span>
+      </div>
+      <p data-quiz-listening role="status" aria-live="polite"></p>
+      {% for language in site.data.tone_quiz %}
+      <div class="tone-quiz-options" data-quiz-options="{{ language[0] }}" role="group" aria-label="Choose the tone you heard" hidden>
+        {% for tone in language[1].tones %}
+        <button type="button" class="tone-quiz-option" data-tone="{{ tone.number }}" aria-keyshortcuts="{{ tone.number }}" disabled>
+          <strong>Tone {{ tone.number }}</strong>
+          {% include tone-curve.html points=tone.points %}
+          <span>{{ tone.label }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p class="tone-quiz-progress" data-quiz-keyboard>Keyboard: choose a tone using its number. Press Space to listen again. Press Enter after completing a question to continue.</p>
+      <div class="tone-quiz-feedback pronunciation-guide-card" data-quiz-feedback role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+        <span class="tone-quiz-feedback-icon" data-quiz-feedback-icon aria-hidden="true"></span>
+        <div>
+          <h3 data-quiz-feedback-title></h3>
+          <p data-quiz-feedback-detail></p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" data-quiz-next hidden>Next question</button>
+      <div class="tone-quiz-answer-links" data-quiz-answer-links hidden>
+        <a data-quiz-practice>Practise writing this character →</a>
+      </div>
+    </section>
+
+      {% for language in site.data.tone_quiz %}
+      <details class="tone-quiz-references" data-quiz-references="{{ language[0] }}" aria-label="Reference tones to compare" hidden>
+        <summary>Reference sounds · listen and compare</summary>
+        <p data-reference-tip>{{ language[1].referenceTip }}</p>
+        <p>These examples use the audio speed selected above. Compare them, then replay the quiz sound and choose your answer in the quiz:</p>
+        <div class="tone-quiz-reference-buttons">
+          {% for reference in language[1].references %}
+          <button type="button" class="btn btn-default" data-reference-tone="{{ reference.tone }}" data-reference-character="{{ reference.character }}" data-reference-language="{{ language[0] }}">Play reference · tone {{ reference.tone }} · {{ reference.reading }}<small>{{ reference.label }}</small></button>
+          {% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+
+    <section data-quiz-results aria-labelledby="tone-results-title" hidden>
+      <h2 id="tone-results-title" tabindex="-1">Round complete</h2>
+      <p class="lead" data-quiz-score></p>
+      <p>Review the words below, then try another round. An isolated syllable is a starting point; keep listening to whole words and phrases too.</p>
+      <ol class="tone-quiz-review" data-quiz-review></ol>
+      <button type="button" class="btn btn-primary" data-quiz-restart>Try another round</button>
+      <p><a href="/howto/pinyin-jyutping-tones/#tone-mixups">Review tone contrasts in the guide →</a></p>
+      {% include ad-unit.html placement="tone-results" %}
+    </section>
+  </div>
+</main>
+<script type="application/json" id="tone-quiz-data">{{ site.data.tone_quiz | jsonify }}</script>
